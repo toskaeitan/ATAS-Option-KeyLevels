@@ -30,7 +30,7 @@ bash plugin/build.sh
 
 ## 本地运行
 
-参见主 README 的 `.venv` 和 `.env` 步骤，默认不会去母项目寻找配置。`scripts/run-engine.sh --env "$PWD/.env" --underlying SPXW` 服务 ES，另一个进程的 `--underlying NDXP` 服务 NQ。两者使用不同端口和缓存子目录。
+按 [README](../README.md#构建) 创建 Python 环境。使用 Databento 时，将 `.env.example` 复制到 `.env`，设置文件权限为 `600`，再填入自己的 Databento OPRA key。`scripts/run-engine.sh --env "$PWD/.env" --underlying SPXW` 服务 ES，另一个进程的 `--underlying NDXP` 服务 NQ。两者使用不同端口和缓存子目录。
 
 NQ 图形启动器也可运行 `./launch-engine-nq.command`，使用独立的本机钥匙串条目；首次要自己输入 key。它固定使用仓库内公开验证公钥，本地默认零历史费用上限；无需复制明文 `.env` 给启动器。
 
