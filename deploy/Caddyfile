@@ -1,0 +1,5 @@
+# TLS certificate is obtained automatically for the host name; the engine itself speaks plain HTTP inside.
+{$ENGINE_DOMAIN} {
+	encode gzip
+	reverse_proxy engine:47615
+}

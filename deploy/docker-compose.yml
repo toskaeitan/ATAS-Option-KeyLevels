@@ -1,0 +1,21 @@
+# docker compose --env-file deploy/.env -f deploy/docker-compose.yml up -d --build      (run from the project root)
+# deploy/.env (never commit):  DATABENTO_OPRA_API_KEY=...   ENGINE_DOMAIN=levels.example.com
+services:
+  engine:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    restart: unless-stopped
+    environment:
+      DATABENTO_OPRA_API_KEY: ${DATABENTO_OPRA_API_KEY:?set the OPRA key}
+    volumes: ["engine-data:/data"]
+    expose: ["47615"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      ENGINE_DOMAIN: ${ENGINE_DOMAIN:?set the public host name}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data"]
+    depends_on: [engine]
+volumes:
+  engine-data:
+  caddy-data:

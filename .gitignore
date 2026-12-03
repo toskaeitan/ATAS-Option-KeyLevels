@@ -1,0 +1,31 @@
+# Build outputs and local tools
+.build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+**/bin/
+**/obj/
+plugin/out/
+release/
+.DS_Store
+# Secrets and runtime state are never project sources
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+private.json
+issued.jsonl
+revoked.txt
+server-data/
+data/
+state/
+logs/
+*.log
+*.dbn*
+*.parquet
+*.license
+*.p12
+*.pfx
+.toolchain/

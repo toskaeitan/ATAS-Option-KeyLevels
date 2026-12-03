@@ -1,0 +1,2 @@
+# Engine runtime dependencies; original service pins retained.
+-r deploy/requirements.txt
